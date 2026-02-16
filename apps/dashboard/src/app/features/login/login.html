@@ -1,0 +1,56 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md p-8">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        <span class="text-blue-600 dark:text-blue-400">TurboVets</span>
+      </h1>
+      <p class="text-gray-600 dark:text-gray-400">Veteran Task Management</p>
+    </div>
+
+    @if (errorMessage) {
+      <div class="mb-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300 text-sm">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <div class="space-y-4">
+      <div>
+        <label for="loginEmail" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Email</label>
+        <input
+          id="loginEmail"
+          type="email"
+          [(ngModel)]="email"
+          placeholder="owner@turbovets.com"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+        />
+      </div>
+
+      <div>
+        <label for="loginPassword" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">Password</label>
+        <input
+          id="loginPassword"
+          type="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+          (keyup.enter)="onLogin()"
+        />
+      </div>
+
+      <button
+        (click)="onLogin()"
+        [disabled]="isLoading"
+        class="w-full py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-bold rounded-lg shadow-lg transition-all transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {{ isLoading ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </div>
+
+    <div class="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+      <p class="text-xs text-gray-600 dark:text-gray-400 font-semibold mb-2">Test Credentials:</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Owner: owner&#64;turbovets.com / owner123</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Admin: admin&#64;turbovets.com / admin123</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Viewer: viewer&#64;turbovets.com / viewer123</p>
+    </div>
+  </div>
+</div>
