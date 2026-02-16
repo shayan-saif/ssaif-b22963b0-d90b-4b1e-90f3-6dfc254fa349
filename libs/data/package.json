@@ -1,0 +1,11 @@
+{
+  "name": "@ssaif-b22963b0-d90b-4b1e-90f3-6dfc254fa349/data",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "tslib": "^2.3.0"
+  }
+}
